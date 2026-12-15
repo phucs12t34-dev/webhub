@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-12px) scale(1.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.3;
+  }
+}
+
+.animate-gradient-bg {
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+.particle-dot-1 {
+  animation: floatParticle 2.5s ease-in-out infinite;
+}
+
+.particle-dot-2 {
+  animation: floatParticle 3.5s ease-in-out infinite 0.5s;
+}
+
+.particle-dot-3 {
+  animation: floatParticle 2s ease-in-out infinite 1s;
+}
