@@ -249,7 +249,7 @@ const PROJECTS: Project[] = [
   }
 ];
 
-// Vibrant multi-color random gradients for project thumbnails
+// Galaxy Nebula Gradients for project thumbnails
 const GRADIENT_PALETTES = [
   "from-indigo-900 via-purple-900 to-pink-900",
   "from-blue-950 via-cyan-900 to-indigo-900",
@@ -267,7 +267,6 @@ const GRADIENT_PALETTES = [
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [sortBy, setSortBy] = useState<'number' | 'name'>('number');
   const [bookmarks, setBookmarks] = useState<number[]>([]);
@@ -453,8 +452,8 @@ export default function App() {
       <header className={`sticky top-[31px] z-40 backdrop-blur-2xl border-b transition-colors duration-300 ${darkMode ? 'bg-[#030712]/80 border-white/10' : 'bg-white/80 border-slate-200'}`}>
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-8 px-6 py-4">
           <a href="#" className={`flex items-center gap-3 text-lg font-black tracking-tight whitespace-nowrap shrink-0 group ${darkMode ? 'text-white' : 'text-slate-900'}`}>
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center text-white shadow-xl shadow-indigo-500/40 group-hover:scale-110 transition-transform duration-300 border border-white/20">
-              <Bot className="w-6 h-6 animate-pulse" />
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center text-white shadow-xl shadow-indigo-500/40 group-hover:scale-110 transition-transform duration-300 border border-white/25 overflow-hidden">
+              <img src="/src/assets/images/jetbot_hub_avatar_1797337245688.jpg" alt="JetBot Hub Avatar" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
             </div>
             <div>
               <span className={`bg-gradient-to-r bg-clip-text text-transparent text-xl font-black ${darkMode ? 'from-white via-indigo-200 to-indigo-400' : 'from-indigo-600 via-violet-600 to-indigo-800'}`}>
@@ -515,7 +514,7 @@ export default function App() {
             </p>
           </motion.div>
 
-          {/* Search & Filter Bar */}
+          {/* Search Bar */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -592,7 +591,7 @@ export default function App() {
             <p className={`text-base font-bold ${darkMode ? 'text-white' : 'text-slate-900'}`}>Không tìm thấy đồ án phù hợp</p>
             <p className="text-xs text-slate-500 mt-1">Hãy thử tìm kiếm với từ khóa khác</p>
             <button
-              onClick={() => { setSearchQuery(""); setSelectedCategory("All"); }}
+              onClick={() => setSearchQuery("")}
               className="mt-6 px-6 py-3 text-xs font-black bg-gradient-to-r from-indigo-600 to-violet-600 text-white rounded-2xl shadow-xl hover:scale-105 transition-transform cursor-pointer"
             >
               Xóa bộ lọc tìm kiếm
@@ -615,14 +614,14 @@ export default function App() {
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/15 via-transparent to-violet-500/15 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
-                  {/* Card Header Thumbnail with Unique Random Multi-color Gradient */}
+                  {/* Card Header Thumbnail with Unique Galaxy Gradient & Sparkles */}
                   <div className={`relative h-48 p-5 flex flex-col justify-between overflow-hidden border-b bg-gradient-to-br ${randomGradient} animate-gradient-bg ${darkMode ? 'border-white/15' : 'border-slate-200/50'}`}>
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.25),transparent_70%)]" />
                     
-                    {/* Floating particle dots */}
+                    {/* Floating Galaxy particle dots */}
                     <div className="absolute inset-0 pointer-events-none overflow-hidden">
                       <div className="absolute top-8 left-12 w-2 h-2 rounded-full bg-white/70 shadow-[0_0_10px_white] particle-dot-1" />
-                      <div className="absolute bottom-10 right-16 w-2.5 h-2.5 rounded-full bg-amber-300/80 shadow-[0_0_12px_#fde047] particle-dot-2" />
+                      <div className="absolute bottom-10 right-16 w-2.5 h-2.5 rounded-full bg-fuchsia-300/80 shadow-[0_0_12px_#e879f9] particle-dot-2" />
                       <div className="absolute top-16 right-24 w-1.5 h-1.5 rounded-full bg-cyan-300/90 shadow-[0_0_8px_#67e8f9] particle-dot-3" />
                     </div>
                     
@@ -654,7 +653,7 @@ export default function App() {
 
                     <div className="relative z-10">
                       <span className="text-xs text-white/90 font-extrabold tracking-widest uppercase drop-shadow-sm">
-                        {project.category}
+                        3D Simulation
                       </span>
                       <h3 className="text-xl font-black text-white tracking-tight mt-1 line-clamp-1 drop-shadow-md">
                         {project.name}
@@ -724,7 +723,7 @@ export default function App() {
                           </h3>
                           <span aria-hidden="true" className="text-slate-400">·</span>
                           <span className="text-xs text-indigo-500 font-bold uppercase tracking-wider">
-                            {project.category}
+                            3D Simulation
                           </span>
                         </div>
                         <p className={`text-xs font-semibold mt-1 truncate ${darkMode ? 'text-slate-200' : 'text-slate-700'}`}>
@@ -879,7 +878,7 @@ export default function App() {
                   #{activeProjectModal.id < 10 ? '0' + activeProjectModal.id : activeProjectModal.id}
                 </span>
                 <span className="text-xs font-extrabold text-indigo-500 uppercase tracking-widest">
-                  {activeProjectModal.category}
+                  3D Simulation
                 </span>
               </div>
 
